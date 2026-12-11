@@ -1,4 +1,4 @@
-# Reproducibility Manifest (`Paper 3: Small-Sample Computational Pathology Model Evaluation`)
+# Reproducibility Manifest
 
 This manifest maps every manuscript figure and table to its exact computational module, seed configuration, data access boundary, and executable command.
 
@@ -6,7 +6,7 @@ This manifest maps every manuscript figure and table to its exact computational 
 
 ## 1. Module-to-Source Script Provenance
 
-| Paper 3 Module | Manuscript Outputs | Executable Code & Config in This Repo | Core Seeds / Design Parameters | Data Access Boundary |
+| Study module | Manuscript Outputs | Executable Code & Config in This Repo | Core Seeds / Design Parameters | Data Access Boundary |
 |---|---|---|---|---|
 | **Module 1A: Target A Fixed-Score Calibration & Multiplicity** | `Figure 2`, `Table 2` | `simulations/wp06_ba_formal.py`, `simulations/inference_methods.py`, `configs/simulation_config.yaml` (`--mode quick \| formal`) | Seed `20261116`; `48` null × `5,000` + `108` alt × `2,000`, `B = 2,000`, `m in {1, 6, 30}`. Contrast: `AUC_A - AUC_B` (`delta_A_minus_B`) | `100%` synthetic (public) |
 | **Module 1B: Target B Crossed Inference (`T0E1`, `T1E0`, `T1E1`) & `50,000` ANOVA** | `Figure 3`, `Table 2` | `simulations/wp06_bb_formal.py`, `simulations/fast_logreg.py`, `configs/simulation_config.yaml` (`--mode quick \| formal`) | Seed `20261117`; damped Newton-IRLS L2-LR (`p = 4` vs `p = 18`), `48` crossed cells, oracle truth (`0` for symmetric nulls; `N_pop = 15,000` × `250` train draws), `500 × 100 = 50,000` ANOVA. Contrast: `AUC_B - AUC_A` | `100%` synthetic (public) |
