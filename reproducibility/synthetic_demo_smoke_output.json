@@ -1,0 +1,40 @@
+{
+  "status": "OK",
+  "target_a_demo": {
+    "n_sims": 300,
+    "n_patients": 200,
+    "rho": 0.6,
+    "contrast_definition": "AUC_B_minus_AUC_A",
+    "paired_delong_type1_error": 0.06
+  },
+  "target_b_anova_demo": {
+    "contrast_definition": "AUC_B_minus_AUC_A",
+    "anova_grid": "30x20=600",
+    "var_train_pct": 27.47,
+    "var_test_pct": 0.0,
+    "var_interaction_resid_pct": 72.53,
+    "t0e1_delong_se": 0.0008,
+    "t1e1_crossed_boot_se": 0.0016
+  },
+  "nested_c_stability_demo": {
+    "n_fixed_patients": 180,
+    "n_cv_seed_repeats": 20,
+    "modal_top1_encoder": "Enc_B",
+    "top1_selection_freq_pct": 100.0,
+    "mean_pairwise_kendall_tau": 0.8316
+  },
+  "decision_tradeoff_demo": {
+    "n_sims": 120,
+    "n_patients": 200,
+    "rho": 0.6,
+    "contrast_definition": "AUC_Challenger_minus_AUC_Simple",
+    "s1_null_rule_a_false_claim_pct": 75.83,
+    "s1_null_rule_c_false_claim_pct": 0.0,
+    "s1_null_rule_d_false_claim_pct": 10.83,
+    "s3_modest_rule_c_retained_or_adopted_pct": 1.67,
+    "s3_modest_rule_d_adopt_pct": 15.0,
+    "s3_modest_rule_d_retain_candidate_pct": 72.5,
+    "s3_modest_rule_d_retained_or_adopted_pct": 87.5,
+    "note": "Runs exact WP10 Holm + tiered Rule D decision logic at n_sims=120; run simulations/wp10_decision_framework.py --mode formal for the full 2,000-sim/cell Table S3."
+  }
+}

@@ -1,0 +1,18 @@
+stage_name: "11_WP10_Decision_Framework"
+
+simulation:
+  sample_sizes: [100, 200, 400, 600]
+  prevalence: 0.50
+  within_class_corr: [0.60, 0.90]
+  scenarios:
+    S1_Null_Equal: [0.72, 0.72, 0.72, 0.72]
+    S2_Simple_Better: [0.75, 0.71, 0.71, 0.71]
+    S3_Modest_Complex: [0.72, 0.745, 0.73, 0.72]
+    S4_Clear_Complex: [0.72, 0.79, 0.76, 0.73]
+  n_sim_per_cell: 2000
+  n_cv_repeats: 5
+  delta_min_claim: 0.01
+  delta_cand_keep: 0.005
+  complexity_costs: [0.000, 0.005, 0.010, 0.015, 0.020]
+  false_claim_penalties: [0.00, 0.01, 0.02, 0.04]
+  seed: 20261122

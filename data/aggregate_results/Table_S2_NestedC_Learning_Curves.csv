@@ -1,0 +1,26 @@
+﻿Endpoint,Sample_Size_n,Max_Available_N,Evaluations_Per_Cell,Perturbation_Mechanism,Mean_All4_CI95_Width,Most_Frequent_Top1_Encoder,Top1_Selection_Frequency_Pct,Mean_Pairwise_Kendall_Tau,Mean_AUROC_Leader_Encoder,Mean_AUROC_RunnerUp_Encoder,Mean_Leader_vs_RunnerUp_Paired_Delta,Mean_Observed_Top1_Minus_Top2_Gap,Top_vs_Bottom_DeLong_p05_Rate_Pct
+ki67,50,196,200,Stratified Subsample (Patient Pool Changes),0.3169,virchow,40.0,0.0884,virchow,conch,0.0167,0.0324,35.0
+ki67,75,196,200,Stratified Subsample (Patient Pool Changes),0.254,virchow,43.5,0.1269,virchow,ctranspath,0.0168,0.0257,34.5
+ki67,100,196,200,Stratified Subsample (Patient Pool Changes),0.2147,virchow,50.0,0.1751,virchow,conch,0.0129,0.022,34.0
+ki67,150,196,200,Stratified Subsample (Patient Pool Changes),0.1709,virchow,56.5,0.3291,virchow,conch,0.0091,0.0196,39.0
+ki67,196,196,200,Fixed Patients (CV Split Seeds Only),0.147,virchow,64.5,0.4563,virchow,conch,0.0077,0.0124,24.5
+lauren,50,168,200,Stratified Subsample (Patient Pool Changes),0.3003,conch,47.0,0.0924,conch,ctranspath,0.01,0.0358,28.0
+lauren,75,168,200,Stratified Subsample (Patient Pool Changes),0.2348,conch,52.5,0.1929,conch,ctranspath,0.0083,0.0301,37.5
+lauren,100,168,200,Stratified Subsample (Patient Pool Changes),0.1964,conch,47.5,0.2307,conch,ctranspath,0.0028,0.0251,43.5
+lauren,150,168,200,Stratified Subsample (Patient Pool Changes),0.1557,ctranspath,58.5,0.4645,ctranspath,conch,0.0039,0.0153,43.0
+lauren,168,168,200,Fixed Patients (CV Split Seeds Only),0.1453,ctranspath,70.5,0.558,ctranspath,conch,0.0081,0.0144,41.5
+lnm,50,194,200,Stratified Subsample (Patient Pool Changes),0.3252,conch,36.0,-0.0068,conch,ctranspath,0.0019,0.0297,21.0
+lnm,75,194,200,Stratified Subsample (Patient Pool Changes),0.2611,conch,30.5,0.0191,gigapath,ctranspath,0.0018,0.024,27.0
+lnm,100,194,200,Stratified Subsample (Patient Pool Changes),0.2212,ctranspath,33.0,0.0273,ctranspath,gigapath,0.0029,0.0193,22.0
+lnm,150,194,200,Stratified Subsample (Patient Pool Changes),0.1773,gigapath,32.0,0.0557,gigapath,ctranspath,0.002,0.0107,13.0
+lnm,194,194,200,Fixed Patients (CV Split Seeds Only),0.1533,gigapath,50.5,0.293,gigapath,ctranspath,0.003,0.0079,2.5
+lvi,50,191,200,Stratified Subsample (Patient Pool Changes),0.3167,conch,31.0,0.0025,virchow,conch,0.004,0.0281,24.5
+lvi,75,191,200,Stratified Subsample (Patient Pool Changes),0.2551,conch,37.5,0.0067,conch,virchow,0.0014,0.0228,25.0
+lvi,100,191,200,Stratified Subsample (Patient Pool Changes),0.2156,virchow,32.0,0.0168,virchow,gigapath,0.0019,0.0151,18.5
+lvi,150,191,200,Stratified Subsample (Patient Pool Changes),0.1738,virchow,39.0,0.1641,virchow,gigapath,0.002,0.0118,19.5
+lvi,191,191,200,Fixed Patients (CV Split Seeds Only),0.1517,virchow,59.5,0.4439,virchow,gigapath,0.0044,0.0075,11.0
+pni,50,194,200,Stratified Subsample (Patient Pool Changes),0.3103,conch,32.0,0.0235,virchow,conch,0.0041,0.0315,24.0
+pni,75,194,200,Stratified Subsample (Patient Pool Changes),0.2449,conch,32.5,0.0126,virchow,conch,0.0046,0.0233,24.5
+pni,100,194,200,Stratified Subsample (Patient Pool Changes),0.2078,conch,32.5,0.0599,virchow,conch,0.0035,0.0191,23.0
+pni,150,194,200,Stratified Subsample (Patient Pool Changes),0.1649,gigapath,35.5,0.2076,gigapath,virchow,0.0017,0.012,20.0
+pni,194,194,200,Fixed Patients (CV Split Seeds Only),0.1418,gigapath,58.5,0.403,gigapath,virchow,0.004,0.0096,19.0

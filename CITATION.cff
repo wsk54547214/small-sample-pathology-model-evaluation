@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this evaluation and simulation codebase, please cite the associated BMC Medical Research Methodology manuscript."
+title: "Small-Sample Computational Pathology Model Evaluation: Fixed-Score Inference, Algorithm-Level Uncertainty, and Ranking Instability"
+version: 1.0.0
+date-released: 2026-12-10
+license: MIT
+authors:
+  - family-names: Niu
+    given-names: Hongfeng
+  - family-names: Wang
+    given-names: Shikai
+    orcid: "https://orcid.org/0009-0009-9419-6692"
+  - family-names: Zhao
+    given-names: Xuqing
+  - family-names: Guo
+    given-names: YunJia
+  - family-names: Li
+    given-names: Yuxin
+  - family-names: Wang
+    given-names: Chen
+  - family-names: Hou
+    given-names: Tianyuan
+  - family-names: Zhang
+    given-names: Jinghang
+  - family-names: Wang
+    given-names: Junhai
+  - family-names: Li
+    given-names: Jingyu
+  - family-names: Li
+    given-names: Zhen
+  - family-names: Liang
+    given-names: Changhua
+  - family-names: Zhao
+    given-names: Junqiang
+keywords:
+  - computational pathology
+  - model evaluation
+  - algorithm-level inference
+  - cross-validation
+  - variance decomposition
+  - bootstrap calibration
+  - ranking stability

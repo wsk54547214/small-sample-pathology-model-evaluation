@@ -1,0 +1,47 @@
+stage_name: "WP06_B_Inference_Calibration"
+
+target_a_fixed_scores:
+  estimand: "Delta_AUC_fixed = AUC(S_A) - AUC(S_B) for locked scoring rules S_A, S_B on target patient population"
+  full_grid:
+    n_patients: [100, 200, 400, 600]
+    prevalence: [0.3, 0.5]
+    auc_baseline: [0.65, 0.75]
+    delta_auc: [0.0, 0.03, 0.06, 0.10]
+    score_corr_rho: [0.3, 0.6, 0.9]
+    family_size_m: [1, 6, 30]
+    n_sim_null_target: 5000
+    n_sim_alt_target: 2000
+    n_boot_inner: 2000
+  pilot_grid:
+    n_patients: [100, 200, 400]
+    prevalence: [0.3, 0.5]
+    auc_baseline: [0.75]
+    delta_auc: [0.0, 0.06]
+    score_corr_rho: [0.3, 0.6, 0.9]
+    n_sim_pilot: 250
+    n_boot_inner_pilot: 500
+  seed: 20261116
+
+target_b_training_refit:
+  estimand: "Delta_AUC_algorithm = E_{D_train}[AUC(B(D_train)) - AUC(A(D_train))]"
+  dgp:
+    n_features: 12
+    C_reg: 1.0
+    cv_folds: 5
+    shared_signal_snr: 0.90
+    alt_extra_signal_b: 0.95
+    n_test_population: 2000
+  full_grid:
+    n_train: [100, 200, 400, 600]
+    prevalence: [0.3, 0.5]
+    delta_mode: ["null_equal", "alt_B_stronger"]
+    n_sim_null_target: 5000
+    n_sim_alt_target: 2000
+    n_boot_inner: 60
+  pilot_grid:
+    n_train: [100, 200]
+    prevalence: [0.5]
+    delta_mode: ["null_equal", "alt_B_stronger"]
+    n_sim_pilot: 40
+    n_boot_inner_pilot: 50
+  seed: 20261117
