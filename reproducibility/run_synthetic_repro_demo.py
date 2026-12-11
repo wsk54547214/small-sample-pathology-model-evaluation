@@ -1,4 +1,4 @@
-"""Self-contained synthetic reproducibility demonstration for Paper 3 (zero patient data required)."""
+"""Synthetic reproducibility demo for small-sample computational pathology model evaluation."""
 from __future__ import annotations
 
 import json
