@@ -1,0 +1,26 @@
+Endpoint,Sample_Size_n,Max_Available_N,Evaluations_Per_Cell,Perturbation_Mechanism,Mean_All4_CI95_Width,Top_vs_Bottom_DeLong_p05_Rate_Pct
+ki67,50,196,200,Stratified Subsample (Patient Pool Changes),0.3169,35.0
+ki67,75,196,200,Stratified Subsample (Patient Pool Changes),0.254,34.5
+ki67,100,196,200,Stratified Subsample (Patient Pool Changes),0.2147,34.0
+ki67,150,196,200,Stratified Subsample (Patient Pool Changes),0.1709,39.0
+ki67,196,196,200,Fixed Patients (CV Split Seeds Only),0.147,24.5
+lauren,50,168,200,Stratified Subsample (Patient Pool Changes),0.3003,28.0
+lauren,75,168,200,Stratified Subsample (Patient Pool Changes),0.2348,37.5
+lauren,100,168,200,Stratified Subsample (Patient Pool Changes),0.1964,43.5
+lauren,150,168,200,Stratified Subsample (Patient Pool Changes),0.1557,43.0
+lauren,168,168,200,Fixed Patients (CV Split Seeds Only),0.1453,41.5
+lnm,50,194,200,Stratified Subsample (Patient Pool Changes),0.3252,21.0
+lnm,75,194,200,Stratified Subsample (Patient Pool Changes),0.2611,27.0
+lnm,100,194,200,Stratified Subsample (Patient Pool Changes),0.2212,22.0
+lnm,150,194,200,Stratified Subsample (Patient Pool Changes),0.1773,13.0
+lnm,194,194,200,Fixed Patients (CV Split Seeds Only),0.1533,2.5
+lvi,50,191,200,Stratified Subsample (Patient Pool Changes),0.3167,25.0
+lvi,75,191,200,Stratified Subsample (Patient Pool Changes),0.2551,25.0
+lvi,100,191,200,Stratified Subsample (Patient Pool Changes),0.2156,18.5
+lvi,150,191,200,Stratified Subsample (Patient Pool Changes),0.1738,19.5
+lvi,191,191,200,Fixed Patients (CV Split Seeds Only),0.1517,11.0
+pni,50,194,200,Stratified Subsample (Patient Pool Changes),0.3103,24.0
+pni,75,194,200,Stratified Subsample (Patient Pool Changes),0.2449,24.5
+pni,100,194,200,Stratified Subsample (Patient Pool Changes),0.2078,23.5
+pni,150,194,200,Stratified Subsample (Patient Pool Changes),0.1649,20.0
+pni,194,194,200,Fixed Patients (CV Split Seeds Only),0.1418,19.0

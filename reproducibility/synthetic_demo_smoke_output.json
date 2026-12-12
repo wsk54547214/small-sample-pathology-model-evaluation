@@ -31,10 +31,10 @@
     "s1_null_rule_a_false_claim_pct": 75.83,
     "s1_null_rule_c_false_claim_pct": 0.0,
     "s1_null_rule_d_false_claim_pct": 10.83,
-    "s3_modest_rule_c_retained_or_adopted_pct": 1.67,
+    "s3_modest_rule_c_best_challenger_carried_pct": 1.67,
     "s3_modest_rule_d_adopt_pct": 15.0,
     "s3_modest_rule_d_retain_candidate_pct": 72.5,
-    "s3_modest_rule_d_retained_or_adopted_pct": 87.5,
-    "note": "Runs exact WP10 Holm + tiered Rule D decision logic at n_sims=120; run simulations/wp10_decision_framework.py --mode formal for the full 2,000-sim/cell Table S3."
+    "s3_modest_rule_d_best_challenger_carried_pct": 51.67,
+    "note": "Runs exact WP10 Bonferroni threshold + tiered Rule D decision logic at n_sims=120; run simulations/wp10_decision_framework.py --mode formal for the full 2,000-sim/cell Table S3."
   }
 }

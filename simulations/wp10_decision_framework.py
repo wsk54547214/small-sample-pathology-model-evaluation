@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -14,7 +13,7 @@ import yaml
 from scipy.stats import norm
 
 THIS_DIR = Path(__file__).resolve().parent
-REPO_ROOT = THIS_DIR.parent
+REPO_ROOT = THIS_DIR if (THIS_DIR / "configs").exists() else THIS_DIR.parent
 
 
 def _d_from_auc(auc: float) -> float:
@@ -54,24 +53,11 @@ def _worker_wp10_cell(task: tuple[str, list[float], int, float, float, int, int,
     sqrt_r = np.sqrt(rho)
     sqrt_1mr = np.sqrt(max(1.0 - rho, 0.0))
 
-    rules = ["RuleA_SingleSplit", "RuleB_RepeatedCV5", "RuleC_StrictRevert_m0.01", "RuleD_Tiered_CandidateAware"]
-    stats = {
-        r: {
-            "n_adopt_complex": 0,
-            "n_retain_cand": 0,
-            "n_prefer_simple": 0,
-            "n_withhold_rank": 0,
-            "false_superiority_claim": 0,
-            "true_complex_retained_or_adopted": 0,
-            "wrong_final_complex": 0,
-            "missed_gain": 0,
-            "deployed_true_auc_sum": 0.0,
-            "cand_true_auc_sum": 0.0,
-        }
-        for r in rules
-    }
+    rules = ["RuleA_SingleSplit", "RuleB_MeanOfFive", "RuleC_StrictRevert_m0.01", "RuleD_Tiered_CandidateAware"]
+    stats = {rule: dict(adopt=0, retain=0, prefer=0, withhold=0, best=0,
+                        better=0, deployed=0., candidate=0.) for rule in rules}
 
-    t0 = time.perf_counter()
+
     for _ in range(n_sim):
         y = np.zeros(n, dtype=int)
         y[:n_pos] = 1
@@ -90,88 +76,43 @@ def _worker_wp10_cell(task: tuple[str, list[float], int, float, float, int, int,
             if r_idx == 0:
                 S_first = S_k
 
-        aucs_1 = split_aucs[0]
-        aucs_b = split_aucs.mean(axis=0)
-
-        pk_a = int(np.argmax(aucs_1))
-        if pk_a > 0:
-            stats["RuleA_SingleSplit"]["n_adopt_complex"] += 1
-            stats["RuleA_SingleSplit"]["false_superiority_claim"] += int(not is_complex_adv)
-            stats["RuleA_SingleSplit"]["wrong_final_complex"] += int(not is_complex_adv)
-            stats["RuleA_SingleSplit"]["true_complex_retained_or_adopted"] += int(is_complex_adv and pk_a == int(np.argmax(true_aucs)))
+        means = split_aucs.mean(axis=0)
+        first = int(np.argmax(split_aucs[0]))
+        repeated = int(np.argmax(means))
+        j = 1 + int(np.argmax(means[1:]))
+        gain = float(means[j] - means[0])
+        se = np.sqrt(max(S_first[j, j] + S_first[0, 0] - 2 * S_first[j, 0], 1e-10))
+        strict = gain - 2.394 * se > dm_claim
+        wins = np.mean(split_aucs[:, j] > split_aucs[:, 0])
+        unstable = len(set(split_aucs.argmax(axis=1))) >= 3 or wins < 0.6
+        if strict or (gain >= .05 and gain - 1.96 * se > 0 and wins >= .8):
+            tier = "adopt"
+        elif gain >= dcand_keep and (wins >= .8 or gain >= .020):
+            tier = "retain"
+        elif unstable and abs(gain) < .015:
+            tier = "withhold"
         else:
-            stats["RuleA_SingleSplit"]["n_prefer_simple"] += 1
-            stats["RuleA_SingleSplit"]["missed_gain"] += int(is_complex_adv)
-        stats["RuleA_SingleSplit"]["deployed_true_auc_sum"] += true_aucs[pk_a]
-        stats["RuleA_SingleSplit"]["cand_true_auc_sum"] += true_aucs[pk_a]
+            tier = "prefer"
 
-        pk_b = int(np.argmax(aucs_b))
-        if pk_b > 0:
-            stats["RuleB_RepeatedCV5"]["n_adopt_complex"] += 1
-            stats["RuleB_RepeatedCV5"]["false_superiority_claim"] += int(not is_complex_adv)
-            stats["RuleB_RepeatedCV5"]["wrong_final_complex"] += int(not is_complex_adv)
-            stats["RuleB_RepeatedCV5"]["true_complex_retained_or_adopted"] += int(is_complex_adv and pk_b == int(np.argmax(true_aucs)))
-        else:
-            stats["RuleB_RepeatedCV5"]["n_prefer_simple"] += 1
-            stats["RuleB_RepeatedCV5"]["missed_gain"] += int(is_complex_adv)
-        stats["RuleB_RepeatedCV5"]["deployed_true_auc_sum"] += true_aucs[pk_b]
-        stats["RuleB_RepeatedCV5"]["cand_true_auc_sum"] += true_aucs[pk_b]
+        actions = [(first, "adopt" if first else "prefer"),
+                   (repeated, "adopt" if repeated else "prefer"),
+                   (j, "adopt" if strict else "prefer"), (j, tier)]
+        for rule, (index, action) in zip(rules, actions):
+            counts = stats[rule]
+            counts[action] += 1
+            carried = index if action in ("adopt", "retain") else 0
+            counts["best"] += int(carried > 0 and true_aucs[carried] == true_best)
+            counts["better"] += int(true_aucs[carried] > true_simple)
+            counts["deployed"] += true_aucs[index] if action == "adopt" else true_simple
+            counts["candidate"] += true_aucs[carried]
 
-        j_star = 1 + int(np.argmax(aucs_b[1:]))
-        diff_star = float(aucs_b[j_star] - aucs_b[0])  # Challenger j* minus Simple 0
-        se_star = float(np.sqrt(max(S_first[j_star, j_star] + S_first[0, 0] - 2.0 * S_first[j_star, 0], 1e-10)))
-        ci_low_holm = diff_star - 2.394 * se_star
-        ci_low_nom = diff_star - 1.960 * se_star
-
-        if ci_low_holm > dm_claim:
-            pk_c = j_star
-            stats["RuleC_StrictRevert_m0.01"]["n_adopt_complex"] += 1
-            stats["RuleC_StrictRevert_m0.01"]["false_superiority_claim"] += int(not is_complex_adv)
-            stats["RuleC_StrictRevert_m0.01"]["wrong_final_complex"] += int(not is_complex_adv)
-            stats["RuleC_StrictRevert_m0.01"]["true_complex_retained_or_adopted"] += int(is_complex_adv)
-        else:
-            pk_c = 0
-            stats["RuleC_StrictRevert_m0.01"]["n_prefer_simple"] += 1
-            stats["RuleC_StrictRevert_m0.01"]["missed_gain"] += int(is_complex_adv)
-        stats["RuleC_StrictRevert_m0.01"]["deployed_true_auc_sum"] += true_aucs[pk_c]
-        stats["RuleC_StrictRevert_m0.01"]["cand_true_auc_sum"] += true_aucs[pk_c]
-
-        split_winners = np.argmax(split_aucs, axis=1)
-        win_freq_j = float(np.mean(split_aucs[:, j_star] > split_aucs[:, 0]))
-        rank_unstable = len(set(split_winners.tolist())) >= 3 or win_freq_j < 0.6
-
-        if (ci_low_holm > dm_claim) or (diff_star >= 0.05 and ci_low_nom > 0.0 and win_freq_j >= 0.8):
-            stats["RuleD_Tiered_CandidateAware"]["n_adopt_complex"] += 1
-            stats["RuleD_Tiered_CandidateAware"]["false_superiority_claim"] += int(not is_complex_adv)
-            stats["RuleD_Tiered_CandidateAware"]["wrong_final_complex"] += int(not is_complex_adv)
-            stats["RuleD_Tiered_CandidateAware"]["true_complex_retained_or_adopted"] += int(is_complex_adv)
-            stats["RuleD_Tiered_CandidateAware"]["deployed_true_auc_sum"] += true_aucs[j_star]
-            stats["RuleD_Tiered_CandidateAware"]["cand_true_auc_sum"] += true_aucs[j_star]
-        elif diff_star >= dcand_keep and (win_freq_j >= 0.8 or diff_star >= 0.020):
-            stats["RuleD_Tiered_CandidateAware"]["n_retain_cand"] += 1
-            stats["RuleD_Tiered_CandidateAware"]["true_complex_retained_or_adopted"] += int(is_complex_adv)
-            stats["RuleD_Tiered_CandidateAware"]["deployed_true_auc_sum"] += true_simple
-            stats["RuleD_Tiered_CandidateAware"]["cand_true_auc_sum"] += true_aucs[j_star]
-        elif rank_unstable and abs(diff_star) < 0.015:
-            stats["RuleD_Tiered_CandidateAware"]["n_withhold_rank"] += 1
-            if is_complex_adv:
-                stats["RuleD_Tiered_CandidateAware"]["missed_gain"] += 1
-            stats["RuleD_Tiered_CandidateAware"]["deployed_true_auc_sum"] += true_simple
-            stats["RuleD_Tiered_CandidateAware"]["cand_true_auc_sum"] += true_simple
-        else:
-            stats["RuleD_Tiered_CandidateAware"]["n_prefer_simple"] += 1
-            if is_complex_adv:
-                stats["RuleD_Tiered_CandidateAware"]["missed_gain"] += 1
-            stats["RuleD_Tiered_CandidateAware"]["deployed_true_auc_sum"] += true_simple
-            stats["RuleD_Tiered_CandidateAware"]["cand_true_auc_sum"] += true_simple
-
-    wall = time.perf_counter() - t0
     out_rows = []
     for r in rules:
         st = stats[r]
-        mean_dep = st["deployed_true_auc_sum"] / n_sim
-        mean_cand = st["cand_true_auc_sum"] / n_sim
-        complex_use_rate = st["n_adopt_complex"] / n_sim
+        assert sum(st[key] for key in ("adopt", "retain", "withhold", "prefer")) == n_sim
+        mean_dep = st["deployed"] / n_sim
+        mean_cand = st["candidate"] / n_sim
+        complex_use_rate = st["adopt"] / n_sim
         out_rows.append({
             "Scenario": sc_name,
             "N": n,
@@ -179,19 +120,21 @@ def _worker_wp10_cell(task: tuple[str, list[float], int, float, float, int, int,
             "Rule": r,
             "Delta_Definition": "AUC_Challenger_minus_AUC_Simple",
             "N_Sim": n_sim,
-            "Adopt_Complex_Pct": round(100.0 * st["n_adopt_complex"] / n_sim, 2),
-            "Retain_Candidate_Pct": round(100.0 * st["n_retain_cand"] / n_sim, 2),
-            "Prefer_Simple_Pct": round(100.0 * st["n_prefer_simple"] / n_sim, 2),
-            "Withhold_Rank_Pct": round(100.0 * st["n_withhold_rank"] / n_sim, 2),
-            "False_Superiority_Claim_Pct": round(100.0 * st["false_superiority_claim"] / n_sim, 2),
-            "True_Signal_Retained_Or_Adopted_Pct": round(100.0 * st["true_complex_retained_or_adopted"] / n_sim, 2) if is_complex_adv else np.nan,
-            "Hard_Missed_Gain_Pct": round(100.0 * st["missed_gain"] / n_sim, 2) if is_complex_adv else np.nan,
+            "Adopt_Complex_Pct": round(100.0 * st["adopt"] / n_sim, 2),
+            "Retain_Candidate_Pct": round(100.0 * st["retain"] / n_sim, 2),
+            "Prefer_Simple_Pct": round(100.0 * st["prefer"] / n_sim, 2),
+            "Withhold_Rank_Pct": round(100.0 * st["withhold"] / n_sim, 2),
+            "False_Superiority_Claim_Pct": round(100.0 * (0 if is_complex_adv else st["adopt"]) / n_sim, 2),
+            "Best_Challenger_Carried_Pct": round(100.0 * st["best"] / n_sim, 2) if is_complex_adv else np.nan,
+            "Best_Challenger_Missed_Pct": round(100.0 * (n_sim - st["best"]) / n_sim, 2) if is_complex_adv else np.nan,
             "Expected_Deployed_AUROC": round(mean_dep, 5),
             "Expected_CandidatePool_AUROC": round(mean_cand, 5),
             "Oracle_Best_AUROC": round(true_best, 5),
             "Candidate_Regret": round(true_best - mean_cand, 5),
             "Complex_Deploy_Rate": round(complex_use_rate, 4),
-            "Wall_Sec": round(wall, 2),
+            "Better_Than_Baseline_Carried_Pct": round(100 * st["better"] / n_sim, 2) if is_complex_adv else np.nan,
+            "Any_Challenger_Carried_Pct": round(100 * (st["adopt"] + st["retain"]) / n_sim, 2),
+            "Seed": seed,
         })
     return out_rows
 
@@ -219,7 +162,7 @@ def run_wp10_synthetic(cfg_path: Path, out_dir: Path, mode: str = "quick") -> di
                         float(rho), int(sim["n_sim_per_cell"]), int(sim["n_cv_repeats"]),
                         float(sim["delta_min_claim"]), float(sim["delta_cand_keep"]), seed,
                     ))
-        n_workers = min(len(tasks), max(1, (os.cpu_count() or 8) - 2))
+        n_workers = min(10, len(tasks), max(1, (os.cpu_count() or 8) - 2))
 
     all_rows = []
     if n_workers == 1 or len(tasks) <= 2:
@@ -248,7 +191,7 @@ def run_wp10_synthetic(cfg_path: Path, out_dir: Path, mode: str = "quick") -> di
                     "Complexity_Cost_Lambda": float(lam_c),
                     "False_Claim_Penalty": float(fp_pen),
                     "Rule": rname,
-                    "Mean_AUROC_Gain_Over_Base": round(mean_cand_gain, 5),
+                    "Mean_AUROC_Difference_From_072": round(mean_cand_gain, 5),
                     "Mean_Complex_Deploy_Rate": round(mean_comp_rate, 4),
                     "Mean_False_Claim_Rate": round(mean_false_claim, 4),
                     "Net_Decision_Utility": round(net_util, 5),

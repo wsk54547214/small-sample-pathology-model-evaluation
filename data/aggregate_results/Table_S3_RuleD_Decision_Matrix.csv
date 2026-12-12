@@ -1,17 +1,129 @@
-﻿Scenario,N,Rho,Rule,N_Sim,Adopt_Complex_Pct,Retain_Candidate_Pct,Prefer_Simple_Pct,Withhold_Rank_Pct,False_Superiority_Claim_Pct,True_Signal_Retained_Or_Adopted_Pct,Hard_Missed_Gain_Pct,Expected_Deployed_AUROC,Expected_CandidatePool_AUROC,Oracle_Best_AUROC,Candidate_Regret,Complex_Deploy_Rate,Wall_Sec,Scope_Disclosure
-S1_Null_Equal,200,0.6,RuleA_SingleSplit,2000,75.85,0.0,24.15,0.0,75.85,,,0.72,0.72,0.72,-0.0,0.7585,15.06,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S1_Null_Equal,200,0.6,RuleB_RepeatedCV5,2000,75.7,0.0,24.3,0.0,75.7,,,0.72,0.72,0.72,-0.0,0.757,15.06,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S1_Null_Equal,200,0.6,RuleC_StrictRevert_m0.01,2000,1.2,0.0,98.8,0.0,1.2,,,0.72,0.72,0.72,-0.0,0.012,15.06,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S1_Null_Equal,200,0.6,RuleD_Tiered_CandidateAware,2000,7.0,63.0,17.6,12.4,7.0,,,0.72,0.72,0.72,-0.0,0.07,15.06,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S2_Simple_Better,200,0.6,RuleA_SingleSplit,2000,22.8,0.0,77.2,0.0,22.8,,,0.74088,0.74088,0.75,0.00912,0.228,15.24,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S2_Simple_Better,200,0.6,RuleB_RepeatedCV5,2000,22.8,0.0,77.2,0.0,22.8,,,0.74088,0.74088,0.75,0.00912,0.228,15.24,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S2_Simple_Better,200,0.6,RuleC_StrictRevert_m0.01,2000,0.05,0.0,99.95,0.0,0.05,,,0.74998,0.74998,0.75,2e-05,0.0005,15.24,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S2_Simple_Better,200,0.6,RuleD_Tiered_CandidateAware,2000,0.45,17.0,62.2,20.35,0.45,,,0.74982,0.74302,0.75,0.00698,0.0045,15.24,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S3_Modest_Complex,200,0.6,RuleA_SingleSplit,2000,89.05,0.0,10.95,0.0,0.0,52.3,10.95,0.7354,0.7354,0.745,0.0096,0.8905,15.6,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S3_Modest_Complex,200,0.6,RuleB_RepeatedCV5,2000,88.95,0.0,11.05,0.0,0.0,52.45,11.05,0.73541,0.73541,0.745,0.00959,0.8895,15.6,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S3_Modest_Complex,200,0.6,RuleC_StrictRevert_m0.01,2000,3.55,0.0,96.45,0.0,0.0,3.55,96.45,0.72071,0.72071,0.745,0.02429,0.0355,15.6,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S3_Modest_Complex,200,0.6,RuleD_Tiered_CandidateAware,2000,15.55,69.4,8.3,6.75,0.0,84.95,15.05,0.72294,0.73479,0.745,0.01021,0.1555,15.6,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S4_Clear_Complex,200,0.6,RuleA_SingleSplit,2000,99.35,0.0,0.65,0.0,0.0,82.7,0.65,0.78392,0.78392,0.79,0.00608,0.9935,15.35,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S4_Clear_Complex,200,0.6,RuleB_RepeatedCV5,2000,99.35,0.0,0.65,0.0,0.0,82.7,0.65,0.78392,0.78392,0.79,0.00608,0.9935,15.35,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S4_Clear_Complex,200,0.6,RuleC_StrictRevert_m0.01,2000,34.25,0.0,65.75,0.0,0.0,34.25,65.75,0.74288,0.74288,0.79,0.04712,0.3425,15.35,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
-S4_Clear_Complex,200,0.6,RuleD_Tiered_CandidateAware,2000,65.85,33.35,0.25,0.55,0.0,99.2,0.8,0.76311,0.78386,0.79,0.00614,0.6585,15.35,"Candidate decision framework under K=4, rho=0.60, 5-split jitter; Rule D S1 Null false-claim rate = 7.0%"
+﻿Scenario,N,Rho,Rule,Delta_Definition,N_Sim,Adopt_Complex_Pct,Retain_Candidate_Pct,Prefer_Simple_Pct,Withhold_Rank_Pct,False_Superiority_Claim_Pct,Best_Challenger_Carried_Pct,Best_Challenger_Missed_Pct,Expected_Deployed_AUROC,Expected_CandidatePool_AUROC,Oracle_Best_AUROC,Candidate_Regret,Complex_Deploy_Rate,Better_Than_Baseline_Carried_Pct,Any_Challenger_Carried_Pct,Seed
+S1_Null_Equal,100,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,75.15,0.0,24.85,0.0,75.15,,,0.72,0.72,0.72,-0.0,0.7515,,75.15,20261122
+S1_Null_Equal,100,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,75.05,0.0,24.95,0.0,75.05,,,0.72,0.72,0.72,-0.0,0.7505,,75.05,20261122
+S1_Null_Equal,100,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,1.05,0.0,98.95,0.0,1.05,,,0.72,0.72,0.72,-0.0,0.0105,,1.05,20261122
+S1_Null_Equal,100,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,5.75,65.75,18.15,10.35,5.75,,,0.72,0.72,0.72,-0.0,0.0575,,71.5,20261122
+S1_Null_Equal,200,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,75.85,0.0,24.15,0.0,75.85,,,0.72,0.72,0.72,-0.0,0.7585,,75.85,20261222
+S1_Null_Equal,200,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,75.7,0.0,24.3,0.0,75.7,,,0.72,0.72,0.72,-0.0,0.757,,75.7,20261222
+S1_Null_Equal,200,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,1.2,0.0,98.8,0.0,1.2,,,0.72,0.72,0.72,-0.0,0.012,,1.2,20261222
+S1_Null_Equal,200,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,7.0,63.0,17.6,12.4,7.0,,,0.72,0.72,0.72,-0.0,0.07,,70.0,20261222
+S1_Null_Equal,400,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,74.05,0.0,25.95,0.0,74.05,,,0.72,0.72,0.72,-0.0,0.7405,,74.05,20261322
+S1_Null_Equal,400,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,74.3,0.0,25.7,0.0,74.3,,,0.72,0.72,0.72,-0.0,0.743,,74.3,20261322
+S1_Null_Equal,400,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.7,0.0,99.3,0.0,0.7,,,0.72,0.72,0.72,-0.0,0.007,,0.7,20261322
+S1_Null_Equal,400,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,4.5,61.35,16.45,17.7,4.5,,,0.72,0.72,0.72,-0.0,0.045,,65.85,20261322
+S1_Null_Equal,600,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,75.05,0.0,24.95,0.0,75.05,,,0.72,0.72,0.72,-0.0,0.7505,,75.05,20261422
+S1_Null_Equal,600,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,75.0,0.0,25.0,0.0,75.0,,,0.72,0.72,0.72,-0.0,0.75,,75.0,20261422
+S1_Null_Equal,600,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.4,0.0,99.6,0.0,0.4,,,0.72,0.72,0.72,-0.0,0.004,,0.4,20261422
+S1_Null_Equal,600,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.95,64.45,15.4,19.2,0.95,,,0.72,0.72,0.72,-0.0,0.0095,,65.4,20261422
+S1_Null_Equal,100,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,74.25,0.0,25.75,0.0,74.25,,,0.72,0.72,0.72,-0.0,0.7425,,74.25,20261123
+S1_Null_Equal,100,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,74.4,0.0,25.6,0.0,74.4,,,0.72,0.72,0.72,-0.0,0.744,,74.4,20261123
+S1_Null_Equal,100,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.2,0.0,99.8,0.0,0.2,,,0.72,0.72,0.72,-0.0,0.002,,0.2,20261123
+S1_Null_Equal,100,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,3.8,62.65,15.6,17.95,3.8,,,0.72,0.72,0.72,-0.0,0.038,,66.45,20261123
+S1_Null_Equal,200,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,75.35,0.0,24.65,0.0,75.35,,,0.72,0.72,0.72,-0.0,0.7535,,75.35,20261223
+S1_Null_Equal,200,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,75.45,0.0,24.55,0.0,75.45,,,0.72,0.72,0.72,-0.0,0.7545,,75.45,20261223
+S1_Null_Equal,200,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.4,0.0,99.6,0.0,0.4,,,0.72,0.72,0.72,-0.0,0.004,,0.4,20261223
+S1_Null_Equal,200,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.6,62.35,17.35,19.7,0.6,,,0.72,0.72,0.72,-0.0,0.006,,62.95,20261223
+S1_Null_Equal,400,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,73.05,0.0,26.95,0.0,73.05,,,0.72,0.72,0.72,-0.0,0.7305,,73.05,20261323
+S1_Null_Equal,400,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,73.1,0.0,26.9,0.0,73.1,,,0.72,0.72,0.72,-0.0,0.731,,73.1,20261323
+S1_Null_Equal,400,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.3,0.0,99.7,0.0,0.3,,,0.72,0.72,0.72,-0.0,0.003,,0.3,20261323
+S1_Null_Equal,400,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.3,56.45,18.25,25.0,0.3,,,0.72,0.72,0.72,-0.0,0.003,,56.75,20261323
+S1_Null_Equal,600,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,75.1,0.0,24.9,0.0,75.1,,,0.72,0.72,0.72,-0.0,0.751,,75.1,20261423
+S1_Null_Equal,600,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,74.9,0.0,25.1,0.0,74.9,,,0.72,0.72,0.72,-0.0,0.749,,74.9,20261423
+S1_Null_Equal,600,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.1,0.0,99.9,0.0,0.1,,,0.72,0.72,0.72,-0.0,0.001,,0.1,20261423
+S1_Null_Equal,600,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.1,54.35,20.65,24.9,0.1,,,0.72,0.72,0.72,-0.0,0.001,,54.45,20261423
+S2_Simple_Better,100,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,37.95,0.0,62.05,0.0,37.95,,,0.73482,0.73482,0.75,0.01518,0.3795,,37.95,20262122
+S2_Simple_Better,100,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,38.05,0.0,61.95,0.0,38.05,,,0.73478,0.73478,0.75,0.01522,0.3805,,38.05,20262122
+S2_Simple_Better,100,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.15,0.0,99.85,0.0,0.15,,,0.74994,0.74994,0.75,6e-05,0.0015,,0.15,20262122
+S2_Simple_Better,100,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.45,32.65,51.8,15.1,0.45,,,0.74982,0.73676,0.75,0.01324,0.0045,,33.1,20262122
+S2_Simple_Better,200,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,22.8,0.0,77.2,0.0,22.8,,,0.74088,0.74088,0.75,0.00912,0.228,,22.8,20262222
+S2_Simple_Better,200,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,22.8,0.0,77.2,0.0,22.8,,,0.74088,0.74088,0.75,0.00912,0.228,,22.8,20262222
+S2_Simple_Better,200,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.05,0.0,99.95,0.0,0.05,,,0.74998,0.74998,0.75,2e-05,0.0005,,0.05,20262222
+S2_Simple_Better,200,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.45,17.0,62.2,20.35,0.45,,,0.74982,0.74302,0.75,0.00698,0.0045,,17.45,20262222
+S2_Simple_Better,400,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,9.25,0.0,90.75,0.0,9.25,,,0.7463,0.7463,0.75,0.0037,0.0925,,9.25,20262322
+S2_Simple_Better,400,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,9.1,0.0,90.9,0.0,9.1,,,0.74636,0.74636,0.75,0.00364,0.091,,9.1,20262322
+S2_Simple_Better,400,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262322
+S2_Simple_Better,400,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.0,5.95,74.85,19.2,0.0,,,0.75,0.74762,0.75,0.00238,0.0,,5.95,20262322
+S2_Simple_Better,600,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,3.7,0.0,96.3,0.0,3.7,,,0.74852,0.74852,0.75,0.00148,0.037,,3.7,20262422
+S2_Simple_Better,600,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,3.65,0.0,96.35,0.0,3.65,,,0.74854,0.74854,0.75,0.00146,0.0365,,3.65,20262422
+S2_Simple_Better,600,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262422
+S2_Simple_Better,600,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.0,1.85,82.0,16.15,0.0,,,0.75,0.74926,0.75,0.00074,0.0,,1.85,20262422
+S2_Simple_Better,100,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,13.45,0.0,86.55,0.0,13.45,,,0.74462,0.74462,0.75,0.00538,0.1345,,13.45,20262123
+S2_Simple_Better,100,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,13.25,0.0,86.75,0.0,13.25,,,0.7447,0.7447,0.75,0.0053,0.1325,,13.25,20262123
+S2_Simple_Better,100,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262123
+S2_Simple_Better,100,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.05,9.05,71.4,19.5,0.05,,,0.74998,0.74636,0.75,0.00364,0.0005,,9.1,20262123
+S2_Simple_Better,200,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,2.8,0.0,97.2,0.0,2.8,,,0.74888,0.74888,0.75,0.00112,0.028,,2.8,20262223
+S2_Simple_Better,200,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,2.7,0.0,97.3,0.0,2.7,,,0.74892,0.74892,0.75,0.00108,0.027,,2.7,20262223
+S2_Simple_Better,200,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262223
+S2_Simple_Better,200,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.0,1.25,84.8,13.95,0.0,,,0.75,0.7495,0.75,0.0005,0.0,,1.25,20262223
+S2_Simple_Better,400,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,0.05,0.0,99.95,0.0,0.05,,,0.74998,0.74998,0.75,2e-05,0.0005,,0.05,20262323
+S2_Simple_Better,400,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,0.05,0.0,99.95,0.0,0.05,,,0.74998,0.74998,0.75,2e-05,0.0005,,0.05,20262323
+S2_Simple_Better,400,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262323
+S2_Simple_Better,400,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,96.3,3.7,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262323
+S2_Simple_Better,600,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262423
+S2_Simple_Better,600,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262423
+S2_Simple_Better,600,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,100.0,0.0,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262423
+S2_Simple_Better,600,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,0.0,0.0,98.95,1.05,0.0,,,0.75,0.75,0.75,0.0,0.0,,0.0,20262423
+S3_Modest_Complex,100,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,84.45,0.0,15.55,0.0,0.0,43.8,56.2,0.73337,0.73337,0.745,0.01163,0.8445,68.05,84.45,20263122
+S3_Modest_Complex,100,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,84.55,0.0,15.45,0.0,0.0,43.75,56.25,0.73335,0.73335,0.745,0.01165,0.8455,67.85,84.55,20263122
+S3_Modest_Complex,100,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,2.6,0.0,97.4,0.0,0.0,1.55,98.45,0.72046,0.72046,0.745,0.02454,0.026,2.3,2.6,20263122
+S3_Modest_Complex,100,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,10.6,70.85,11.4,7.15,0.0,42.35,57.65,0.72189,0.73293,0.745,0.01207,0.106,65.75,81.45,20263122
+S3_Modest_Complex,200,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,89.05,0.0,10.95,0.0,0.0,52.3,47.7,0.7354,0.7354,0.745,0.0096,0.8905,75.6,89.05,20263222
+S3_Modest_Complex,200,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,88.95,0.0,11.05,0.0,0.0,52.45,47.55,0.73541,0.73541,0.745,0.00959,0.8895,75.45,88.95,20263222
+S3_Modest_Complex,200,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,3.55,0.0,96.45,0.0,0.0,2.5,97.5,0.72071,0.72071,0.745,0.02429,0.0355,3.35,3.55,20263222
+S3_Modest_Complex,200,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,15.55,69.4,8.3,6.75,0.0,50.4,49.6,0.72294,0.73479,0.745,0.01021,0.1555,72.35,84.95,20263222
+S3_Modest_Complex,400,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,92.0,0.0,8.0,0.0,0.0,63.95,36.05,0.73808,0.73808,0.745,0.00692,0.92,84.9,92.0,20263322
+S3_Modest_Complex,400,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,92.05,0.0,7.95,0.0,0.0,63.75,36.25,0.73804,0.73804,0.745,0.00696,0.9205,84.75,92.05,20263322
+S3_Modest_Complex,400,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,4.85,0.0,95.15,0.0,0.0,3.85,96.15,0.72104,0.72104,0.745,0.02396,0.0485,4.65,4.85,20263322
+S3_Modest_Complex,400,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,15.6,72.25,6.2,5.95,0.0,61.6,38.4,0.72336,0.73734,0.745,0.00766,0.156,81.05,87.85,20263322
+S3_Modest_Complex,600,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,94.0,0.0,6.0,0.0,0.0,71.55,28.45,0.73955,0.73955,0.745,0.00545,0.94,88.2,94.0,20263422
+S3_Modest_Complex,600,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,94.0,0.0,6.0,0.0,0.0,71.7,28.3,0.73958,0.73958,0.745,0.00542,0.94,88.25,94.0,20263422
+S3_Modest_Complex,600,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,5.8,0.0,94.2,0.0,0.0,5.35,94.65,0.72138,0.72138,0.745,0.02362,0.058,5.75,5.8,20263422
+S3_Modest_Complex,600,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,10.25,78.95,5.55,5.25,0.0,68.65,31.35,0.72235,0.73868,0.745,0.00632,0.1025,83.8,89.2,20263422
+S3_Modest_Complex,100,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,91.25,0.0,8.75,0.0,0.0,61.3,38.7,0.7374,0.7374,0.745,0.0076,0.9125,82.05,91.25,20263123
+S3_Modest_Complex,100,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,91.25,0.0,8.75,0.0,0.0,61.3,38.7,0.73742,0.73742,0.745,0.00758,0.9125,82.25,91.25,20263123
+S3_Modest_Complex,100,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,2.75,0.0,97.25,0.0,0.0,2.0,98.0,0.72056,0.72056,0.745,0.02444,0.0275,2.6,2.75,20263123
+S3_Modest_Complex,100,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,16.1,71.1,5.8,7.0,0.0,58.35,41.65,0.72329,0.73663,0.745,0.00837,0.161,78.75,87.2,20263123
+S3_Modest_Complex,200,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,95.85,0.0,4.15,0.0,0.0,74.0,26.0,0.74023,0.74023,0.745,0.00477,0.9585,91.35,95.85,20263223
+S3_Modest_Complex,200,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,95.9,0.0,4.1,0.0,0.0,74.1,25.9,0.74025,0.74025,0.745,0.00475,0.959,91.35,95.9,20263223
+S3_Modest_Complex,200,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,6.15,0.0,93.85,0.0,0.0,5.75,94.25,0.72148,0.72148,0.745,0.02352,0.0615,6.15,6.15,20263223
+S3_Modest_Complex,200,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,8.1,83.9,4.2,3.8,0.0,71.75,28.25,0.72188,0.73954,0.745,0.00546,0.081,87.75,92.0,20263223
+S3_Modest_Complex,400,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,98.9,0.0,1.1,0.0,0.0,87.6,12.4,0.74291,0.74291,0.745,0.00209,0.989,97.7,98.9,20263323
+S3_Modest_Complex,400,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,98.85,0.0,1.15,0.0,0.0,87.45,12.55,0.74288,0.74288,0.745,0.00212,0.9885,97.65,98.85,20263323
+S3_Modest_Complex,400,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,12.25,0.0,87.75,0.0,0.0,11.7,88.3,0.72298,0.72298,0.745,0.02202,0.1225,12.25,12.25,20263323
+S3_Modest_Complex,400,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,12.25,83.9,2.65,1.2,0.0,85.75,14.25,0.72298,0.74237,0.745,0.00263,0.1225,95.1,96.15,20263323
+S3_Modest_Complex,600,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,99.8,0.0,0.2,0.0,0.0,93.45,6.55,0.74394,0.74394,0.745,0.00106,0.998,99.25,99.8,20263423
+S3_Modest_Complex,600,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,99.85,0.0,0.15,0.0,0.0,93.3,6.7,0.74392,0.74392,0.745,0.00108,0.9985,99.25,99.85,20263423
+S3_Modest_Complex,600,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,19.8,0.0,80.2,0.0,0.0,19.35,80.65,0.72488,0.72488,0.745,0.02012,0.198,19.8,19.8,20263423
+S3_Modest_Complex,600,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,19.8,78.9,1.1,0.2,0.0,92.35,7.65,0.72488,0.74367,0.745,0.00133,0.198,98.2,98.7,20263423
+S4_Clear_Complex,100,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,97.4,0.0,2.6,0.0,0.0,70.35,29.65,0.77843,0.77843,0.79,0.01157,0.974,97.4,97.4,20264122
+S4_Clear_Complex,100,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,97.35,0.0,2.65,0.0,0.0,70.45,29.55,0.77842,0.77842,0.79,0.01158,0.9735,97.35,97.35,20264122
+S4_Clear_Complex,100,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,14.45,0.0,85.55,0.0,0.0,11.85,88.15,0.72928,0.72928,0.79,0.06072,0.1445,14.45,14.45,20264122
+S4_Clear_Complex,100,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,37.1,59.4,2.2,1.3,0.0,70.05,29.95,0.74324,0.77801,0.79,0.01199,0.371,96.5,96.5,20264122
+S4_Clear_Complex,200,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,99.35,0.0,0.65,0.0,0.0,82.7,17.3,0.78392,0.78392,0.79,0.00608,0.9935,99.35,99.35,20264222
+S4_Clear_Complex,200,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,99.35,0.0,0.65,0.0,0.0,82.7,17.3,0.78392,0.78392,0.79,0.00608,0.9935,99.35,99.35,20264222
+S4_Clear_Complex,200,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,34.25,0.0,65.75,0.0,0.0,30.9,69.1,0.74288,0.74288,0.79,0.04712,0.3425,34.25,34.25,20264222
+S4_Clear_Complex,200,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,65.85,33.35,0.25,0.55,0.0,82.7,17.3,0.76311,0.78386,0.79,0.00614,0.6585,99.2,99.2,20264222
+S4_Clear_Complex,400,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,99.95,0.0,0.05,0.0,0.0,92.15,7.85,0.78755,0.78755,0.79,0.00245,0.9995,99.95,99.95,20264322
+S4_Clear_Complex,400,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,99.95,0.0,0.05,0.0,0.0,92.1,7.9,0.78753,0.78753,0.79,0.00247,0.9995,99.95,99.95,20264322
+S4_Clear_Complex,400,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,63.3,0.0,36.7,0.0,0.0,60.25,39.75,0.76338,0.76338,0.79,0.02662,0.633,63.3,63.3,20264322
+S4_Clear_Complex,400,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,83.7,16.25,0.0,0.05,0.0,92.1,7.9,0.77694,0.78753,0.79,0.00247,0.837,99.95,99.95,20264322
+S4_Clear_Complex,600,0.6,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,95.45,4.55,0.78863,0.78863,0.79,0.00137,1.0,100.0,100.0,20264422
+S4_Clear_Complex,600,0.6,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,95.5,4.5,0.78865,0.78865,0.79,0.00135,1.0,100.0,100.0,20264422
+S4_Clear_Complex,600,0.6,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,82.4,0.0,17.6,0.0,0.0,79.3,20.7,0.77675,0.77675,0.79,0.01325,0.824,82.4,82.4,20264422
+S4_Clear_Complex,600,0.6,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,87.4,12.55,0.05,0.0,0.0,95.45,4.55,0.78008,0.78861,0.79,0.00139,0.874,99.95,99.95,20264422
+S4_Clear_Complex,100,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,99.9,0.0,0.1,0.0,0.0,90.2,9.8,0.78699,0.78699,0.79,0.00301,0.999,99.9,99.9,20264123
+S4_Clear_Complex,100,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,99.9,0.0,0.1,0.0,0.0,90.0,10.0,0.78693,0.78693,0.79,0.00307,0.999,99.9,99.9,20264123
+S4_Clear_Complex,100,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,50.9,0.0,49.1,0.0,0.0,47.45,52.55,0.7546,0.7546,0.79,0.0354,0.509,50.9,50.9,20264123
+S4_Clear_Complex,100,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,79.25,20.65,0.0,0.1,0.0,90.0,10.0,0.77355,0.78693,0.79,0.00307,0.7925,99.9,99.9,20264123
+S4_Clear_Complex,200,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,96.9,3.1,0.78907,0.78907,0.79,0.00093,1.0,100.0,100.0,20264223
+S4_Clear_Complex,200,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,96.85,3.15,0.78905,0.78905,0.79,0.00095,1.0,100.0,100.0,20264223
+S4_Clear_Complex,200,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,88.1,0.0,11.9,0.0,0.0,85.95,14.05,0.78102,0.78102,0.79,0.00898,0.881,88.1,88.1,20264223
+S4_Clear_Complex,200,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,89.5,10.5,0.0,0.0,0.0,96.85,3.15,0.78197,0.78905,0.79,0.00095,0.895,100.0,100.0,20264223
+S4_Clear_Complex,400,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,99.55,0.45,0.78986,0.78986,0.79,0.00014,1.0,100.0,100.0,20264323
+S4_Clear_Complex,400,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,99.65,0.35,0.78989,0.78989,0.79,0.00011,1.0,100.0,100.0,20264323
+S4_Clear_Complex,400,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,99.7,0.0,0.3,0.0,0.0,99.4,0.6,0.7897,0.7897,0.79,0.0003,0.997,99.7,99.7,20264323
+S4_Clear_Complex,400,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,99.7,0.3,0.0,0.0,0.0,99.65,0.35,0.7897,0.78989,0.79,0.00011,0.997,100.0,100.0,20264323
+S4_Clear_Complex,600,0.9,RuleA_SingleSplit,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,99.85,0.15,0.78995,0.78995,0.79,5e-05,1.0,100.0,100.0,20264423
+S4_Clear_Complex,600,0.9,RuleB_MeanOfFive,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,99.85,0.15,0.78995,0.78995,0.79,5e-05,1.0,100.0,100.0,20264423
+S4_Clear_Complex,600,0.9,RuleC_StrictRevert_m0.01,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,99.85,0.15,0.78995,0.78995,0.79,5e-05,1.0,100.0,100.0,20264423
+S4_Clear_Complex,600,0.9,RuleD_Tiered_CandidateAware,AUC_Challenger_minus_AUC_Simple,2000,100.0,0.0,0.0,0.0,0.0,99.85,0.15,0.78995,0.78995,0.79,5e-05,1.0,100.0,100.0,20264423

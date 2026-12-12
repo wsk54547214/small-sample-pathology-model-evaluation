@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this evaluation and simulation codebase, please cite the associated BMC Medical Research Methodology manuscript."
+message: "Please cite the software version used in your analysis."
 title: "Small-Sample Computational Pathology Model Evaluation: Fixed-Score Inference, Algorithm-Level Uncertainty, and Ranking Instability"
-version: 1.0.0
-date-released: 2026-12-10
+version: 1.1.0
+date-released: 2026-12-12
 license: MIT
 authors:
   - family-names: Niu
@@ -40,3 +40,4 @@ keywords:
   - variance decomposition
   - bootstrap calibration
   - ranking stability
+repository-code: "https://github.com/wsk54547214/small-sample-pathology-model-evaluation"

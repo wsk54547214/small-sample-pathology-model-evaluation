@@ -1,26 +1,65 @@
-# Reproducibility Manifest
+# Guide to the data
 
-This manifest maps every manuscript figure and table to its exact computational module, seed configuration, data access boundary, and executable command.
+- Figure 1 is the separately supplied overview illustration. Panel a uses A minus B for both schematic contrasts. The algorithm results and panel b use B minus A. The plotting script regenerates Figures 2–5 and S1.
+- Figure 2 uses type1_error_calibration, power_results and multiplicity_calibration. Panel c uses N = 200, within-class correlation 0.60, the global null and paired DeLong tests.
+- Figure 3 uses bootstrap_component_comparison and crossed_variance_anova_50k. Panel a uses the symmetric null, prevalence parameter 0.50 and the moderate correlation setting. In wp06_bb_oracle_truth, Mean_Score_Corr gives the observed mean fitted-score correlation. For asymmetric models, Null means no additional predictive signal. Alt06 identifies a simulation setting with additional signal. These labels do not specify the expected difference in algorithm performance.
+- Figure 4 uses Table_S1. The archived analysis script is simulations/wp16_05_bootstrap_audit.py.
+- Figure 5 uses Table_S2. Use the paired directory for the updated all-pairs rank analysis. Mean_AUROC_Leader_Encoder and Mean_AUROC_Rank2_Encoder are ordered by mean AUROC. Most_Frequent_Top1_Encoder uses win counts. The paired comparisons use the same full-cohort partitions as Figure 5. Individual patient embeddings and labels can be requested from the corresponding author.
+- Figure S1 uses data/aggregate_results/Table_S3_RuleD_Decision_Matrix.csv (Table S3) and run/wp10_cost_penalty_utility_matrix.csv. Each curve averages two scenarios at correlation 0.60. Panel c uses D minus the greater utility of B and C, multiplied by 100.
+- The fixed-score difference is A minus B. For the algorithm and crossed variance analyses it is B minus A. In the decision simulation all gains compare the challenger with the baseline.
 
----
+## Decision analysis
 
-## 1. Module-to-Source Script Provenance
+Each of the 32 settings has 2,000 simulations shared across four rules. The Seed column gives the generator seed per setting. Each draw perturbs the same simulated patient scores. Rule B averages five perturbed AUROCs. The older label RepeatedCV5 refers to this procedure.
 
-| Study module | Manuscript Outputs | Executable Code & Config in This Repo | Core Seeds / Design Parameters | Data Access Boundary |
-|---|---|---|---|---|
-| **Module 1A: Target A Fixed-Score Calibration & Multiplicity** | `Figure 2`, `Table 2` | `simulations/wp06_ba_formal.py`, `simulations/inference_methods.py`, `configs/simulation_config.yaml` (`--mode quick \| formal`) | Seed `20261116`; `48` null × `5,000` + `108` alt × `2,000`, `B = 2,000`, `m in {1, 6, 30}`. Contrast: `AUC_A - AUC_B` (`delta_A_minus_B`) | `100%` synthetic (public) |
-| **Module 1B: Target B Crossed Inference (`T0E1`, `T1E0`, `T1E1`) & `50,000` ANOVA** | `Figure 3`, `Table 2` | `simulations/wp06_bb_formal.py`, `simulations/fast_logreg.py`, `configs/simulation_config.yaml` (`--mode quick \| formal`) | Seed `20261117`; damped Newton-IRLS L2-LR (`p = 4` vs `p = 18`), `48` crossed cells, oracle truth (`0` for symmetric nulls; `N_pop = 15,000` × `250` train draws), `500 × 100 = 50,000` ANOVA. Contrast: `AUC_B - AUC_A` | `100%` synthetic (public) |
-| **Module 1C: Inner Bootstrap Budget Audit (`B = 60, 500, 2,000`)** | `Figure 5`, `Additional file 1 (Table S1)` | `simulations/wp16_05_bootstrap_audit.py` (`--mode quick \| formal`) | `4` anchor scenarios, `150` sims/cell, oracle truth (`0` for symmetric null; `N_pop = 15,000` × `1,000` train draws). Contrast: `AUC_B - AUC_A` | `100%` synthetic (public) |
-| **Module 2: Five-Endpoint `200`-Evaluation Nested-`C` Learning Curves** | `Figure 4`, `Table 1`, `Additional file 2 (Table S2)` | `simulations/nested_c_learning_curves.py` (exact evaluator), `reproducibility/run_synthetic_repro_demo.py` (synthetic demo), `data/aggregate_results/Table_S2_NestedC_Learning_Curves.csv` | Patients sorted by `patient_id`; size-indexed seeds `20261123 + 100 * i` for `i=0..4` (`N_max` uses `20261523`); outer 5-fold + inner 3-fold `C in {0.001..10.0}` (log-loss); `4,060` stepped pairs (`step = 5`) for Kendall's `tau`; mean-AUROC rank-1 vs rank-2 contrast distinct from modal win frequency | Restricted institutional WSI embeddings (`n = 196` pool, Ethics Approval `EC-LW26-308`); patient-level recalculation requires approved data |
-| **Module 3 (Appendix): `Rule A/B/C/D` Decision Simulation** | `Additional file 3 (Table S3)`, `Additional file 4 (Figure S1)` | `simulations/wp10_decision_framework.py`, `configs/wp10_config.yaml` (`--mode quick \| formal`) | Seed `20261122`; `K = 4`, `N in {100, 200, 400, 600}`, `rho in {0.60, 0.90}`, `2,000` sims/cell × `5` splits, `delta_min_claim = 0.01`, `delta_cand_keep = 0.005` | `100%` synthetic (public) |
+The four actions are mutually exclusive. Adoption and retention carry one challenger forward. Withholding rank and preferring the baseline carry none. Best_Challenger_Carried_Pct requires the true highest AUROC. Better_Than_Baseline_Carried_Pct requires a strict gain over the baseline. Any_Challenger_Carried_Pct counts all adoptions and retentions. Best and better outcomes are undefined in S1 and S2 and left empty. False_Superiority_Claim_Pct records the adoption of a challenger in S1 or S2. For A and B this is an operational selection error. These rules do not test a null hypothesis.
 
----
+The utility table averages the four scenarios equally. It uses the true AUROC of the carried challenger or the baseline if none was carried, subtracts 0.72, then subtracts the adoption cost times the adoption rate and the false-adoption penalty times the false-adoption rate. Retention has no explicit validation cost. Utility is illustrative.
 
-## 2. Verification & Reproduction Commands
+Code is distributed under the MIT license. The environment pins apply to the decision simulation, plots and paired analysis in this release.
 
-- **Fast Smoke Test (`< 15 s`, zero restricted inputs):**
-  ```bash
-  python reproducibility/run_synthetic_repro_demo.py
-  pytest -q tests/test_reproducibility.py
-  ```
-- **Formal Synthetic Runs:** Pass `--mode formal` to `simulations/wp06_ba_formal.py`, `simulations/wp06_bb_formal.py`, `simulations/wp16_05_bootstrap_audit.py`, and `simulations/wp10_decision_framework.py`. Outputs are saved under `outputs/`.
+
+## Paired full-cohort analysis (Table S4)
+
+Open the paired directory and run:
+
+    python summarize.py
+    python rankings.py
+
+The script reconstructs Table_S4.csv from partition_auroc.csv. Each row of the input holds four pooled out-of-fold AUROCs for one endpoint, encoder and zero-based repeat. No patient-level observations are included. Match the resulting file against Additional file 6. The 200 evaluations share the same patients at each endpoint. Their variability describes sensitivity to partitions.
+
+### Alternative specifications
+
+M0 uses native features and tunes L2 logistic regression by mean inner-fold log loss. M1 fixes C at 1 with the same preprocessing. M2 fits principal component analysis on standardized training features, retains the first 32 unwhitened components and tunes logistic regression as in M0. The train-only eigendecomposition of the linear Gram matrix yields the PCA scores. M3 fits a linear support vector machine using a precomputed linear kernel of standardized features. It selects C by mean validation hinge loss and pools signed decision scores. Its margins can differ in scale across folds. M3 changes the fitting and tuning losses and score scale together. For M0 and M2 we clip validation probabilities to [0.000001, 0.999999] for tuning. We pool unmodified test probabilities for logistic regression.
+
+For each tuned fit the grid is 0.001, 0.01, 0.05, 0.1, 0.5, 1, 5, 10. The first minimizer wins. All transformations are fitted on the corresponding training partition. Repeat r uses shuffled stratified five-fold splits with seed 20261523 + r. Outer fold f uses shuffled stratified three-fold splits with seed 20261523 + 10r + f. All models share the outer splits and all tuned models share the inner splits.
+
+### Columns
+
+Means average 200 pooled AUROCs per encoder. Mean_AUROC_Gap subtracts the second highest mean from the highest. Win_Pct gives the percentage of repeats won by the most frequent winner. Wins columns give counts. We resolve exact within-repeat ties by the encoder order in design.json, as in Table S2. Tied_First_Partitions counts repeats with a tie for first place. Winner_Change_vs_M0_Pct is the percentage of repeats in which the selected encoder differs from M0 on the same partition. Mean_Kendall_Tau compares complete rankings for the same 19,900 unordered pairs as Table S2. The mean leader can differ from the most frequent winner.
+
+### Refitting with controlled data
+
+Obtain authorized access to the frozen patient data from the corresponding author. In a fresh paired directory place one NumPy archive per endpoint at inputs/<endpoint>.npz using the endpoint names in design.json. Order rows by the study patient key within each eligible cohort. Use the same order for every encoder and outcome. The y array contains binary integer labels. The four float64 matrices are keyed by the encoder names in design.json and have 512, 768, 1536 and 2560 columns in that order. Each row represents one patient's pooled 512-patch embedding. Expected positive/total counts are Ki-67 87/196, Lauren 81/168, LNM 124/194, LVI 106/191 and PNI 120/194.
+
+Use a fresh copy to preserve the supplied partition summaries. From paired run:
+
+    python paired.py 4
+    python summarize.py --cells
+
+The argument 4 specifies worker processes. Completed cells are cached for resumption. Start with an empty cells directory if data, code or software versions change. Numerical differences near tied scores or tuning losses can affect rankings across computing environments.
+
+
+## Learning curves and rank agreement
+
+In paired, run python summarize.py followed by python rankings.py. The first script reconstructs Table S4. The second script reconstructs Table S2 using the same full-cohort results plus subset_auroc.csv. The latter contains four aggregate AUROCs per partition, one per encoder, for sizes 50, 75, 100 and 150. M0 counts all positive-negative pairs directly with half credit for equal predictions. ByPositive records the equivalent average over positive patients for numerical verification. Both tables use M0 to avoid breaking ties through differences in summation order. precision.csv supplies the conditional DeLong widths and descriptive rejection frequencies, which require patient-level predictions to estimate. Ranks use stable descending order. Each mean Kendall coefficient averages all 200 × 199 / 2 comparisons of four-encoder rankings within a setting. These comparisons share evaluations.
+
+With controlled inputs as described above, run python subsets.py 4 from paired to recompute the smaller samples. Use a fresh directory without cached chunks. For each size in ascending order (index j starting at zero), the seed is 20261123 + 100j. Each repeat uses a stratified subset drawn without replacement, a shared five-fold partition, and three-fold tuning inside each training fold. The program stores only aggregate scores.
+
+## Fixed-score comparison
+
+The row identifier Legacy_Stage16_LatentRho in the original tables denotes the latent-correlation plug-in approximation. It uses the single-area variance approximation of Hanley and McNeil (1982) at the average observed AUROC and substitutes the simulation score correlation for the correlation between estimated ROC areas. The original paired procedure (1983) transforms correlations. See simulations/inference_methods.py for the implementation.
+
+## Decision thresholds
+
+For the challenger with the highest mean AUROC, g denotes its mean advantage over the baseline, s the paired DeLong SE on the first draw and w the fraction of draws in which it beat the baseline. Rule C adopted the challenger if g − 2.394s > 0.01, using a one-sided Bonferroni critical value for six contrasts. Rule D adopted under the same condition or when g ≥ 0.05, g − 1.96s > 0 and w ≥ 0.8. Otherwise it retained the challenger for validation if g ≥ 0.005 and either w ≥ 0.8 or g ≥ 0.020. Of the remaining cases, it withheld ranking when |g| < 0.015 and either at least three models won across draws or w < 0.6. In all other cases it preferred the baseline.

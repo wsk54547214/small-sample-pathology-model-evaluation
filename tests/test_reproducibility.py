@@ -98,10 +98,10 @@ def test_aggregate_tables_present_and_nonempty() -> None:
         assert len(df) > 0
     df_s2 = pd.read_csv(agg_dir / "Table_S2_NestedC_Learning_Curves.csv")
     assert "Mean_AUROC_Leader_Encoder" in df_s2.columns
-    assert "Mean_AUROC_RunnerUp_Encoder" in df_s2.columns
-    assert "Mean_Leader_vs_RunnerUp_Paired_Delta" in df_s2.columns
+    assert "Mean_AUROC_Rank2_Encoder" in df_s2.columns
+    assert "Mean_AUROC_Rank1_Minus_Rank2_Gap" in df_s2.columns
     assert "RunnerUp_Encoder" not in df_s2.columns
-    assert (df_s2["Mean_AUROC_Leader_Encoder"] != df_s2["Mean_AUROC_RunnerUp_Encoder"]).all()
+    assert (df_s2["Mean_AUROC_Leader_Encoder"] != df_s2["Mean_AUROC_Rank2_Encoder"]).all()
 
 
 def test_formal_synthetic_quick_modes_run_end_to_end(tmp_path: Path) -> None:
@@ -131,8 +131,8 @@ def test_formal_synthetic_quick_modes_run_end_to_end(tmp_path: Path) -> None:
     feats_syn = {e: rng.normal(size=(60, 8)) for e in ["EncA", "EncB", "EncC", "EncD"]}
     lc_row = evaluate_nested_c_learning_curve_cell("SYN", 60, feats_syn, y_syn, ["EncA", "EncB", "EncC", "EncD"], n_evals=4, seed=42)
     assert "Top1_Selection_Frequency_Pct" in lc_row and "Mean_Pairwise_Kendall_Tau" in lc_row
-    assert "Mean_AUROC_Leader_Encoder" in lc_row and "Mean_AUROC_RunnerUp_Encoder" in lc_row
-    assert "Mean_Leader_vs_RunnerUp_Paired_Delta" in lc_row
+    assert "Mean_AUROC_Leader_Encoder" in lc_row and "Mean_AUROC_Rank2_Encoder" in lc_row
+    assert "Mean_AUROC_Rank1_Minus_Rank2_Gap" in lc_row
     assert lc_row["Kendall_Tau_Pair_Count"] == 6
 
 
@@ -150,11 +150,11 @@ def test_no_local_paths_or_patient_leaks_in_repo() -> None:
         assert ("GCLH" + "_") not in txt, f"Patient ID prefix in {p}"
 
 
-def test_synthetic_demo_runs_and_writes_valid_json() -> None:
+def test_synthetic_demo_runs_and_writes_valid_json(tmp_path) -> None:
     demo_script = REPO_ROOT / "reproducibility" / "run_synthetic_repro_demo.py"
-    proc = subprocess.run([sys.executable, str(demo_script)], capture_output=True, text=True, check=True)
+    proc = subprocess.run([sys.executable, str(demo_script), str(tmp_path / "demo.json")], capture_output=True, text=True, check=True)
     assert proc.returncode == 0
-    out_fp = REPO_ROOT / "reproducibility" / "synthetic_demo_smoke_output.json"
+    out_fp = tmp_path / "demo.json"
     data = json.loads(out_fp.read_text(encoding="utf-8"))
     assert data["status"] == "OK"
     for key in ["target_a_demo", "target_b_anova_demo", "nested_c_stability_demo", "decision_tradeoff_demo"]:

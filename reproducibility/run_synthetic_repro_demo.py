@@ -165,7 +165,7 @@ def demo_nested_c_ranking_stability(seed: int = 20261209, n: int = 180, n_evals:
         for i in range(n_evals)
         for j in range(i + 1, n_evals)
     ]
-    top_counts = {e: winners.count(e) for e in set(winners)}
+    top_counts = {e: winners.count(e) for e in sorted(set(winners))}
     modal_enc = max(top_counts, key=lambda k: top_counts[k])
     return {
         "n_fixed_patients": n,
@@ -190,16 +190,16 @@ def demo_rule_tradeoff(seed: int = 20261122, n_sims: int = 120) -> dict:
         "s1_null_rule_a_false_claim_pct": by_s1["RuleA_SingleSplit"]["False_Superiority_Claim_Pct"],
         "s1_null_rule_c_false_claim_pct": by_s1["RuleC_StrictRevert_m0.01"]["False_Superiority_Claim_Pct"],
         "s1_null_rule_d_false_claim_pct": by_s1["RuleD_Tiered_CandidateAware"]["False_Superiority_Claim_Pct"],
-        "s3_modest_rule_c_retained_or_adopted_pct": by_s3["RuleC_StrictRevert_m0.01"]["True_Signal_Retained_Or_Adopted_Pct"],
+        "s3_modest_rule_c_best_challenger_carried_pct": by_s3["RuleC_StrictRevert_m0.01"]["Best_Challenger_Carried_Pct"],
         "s3_modest_rule_d_adopt_pct": by_s3["RuleD_Tiered_CandidateAware"]["Adopt_Complex_Pct"],
         "s3_modest_rule_d_retain_candidate_pct": by_s3["RuleD_Tiered_CandidateAware"]["Retain_Candidate_Pct"],
-        "s3_modest_rule_d_retained_or_adopted_pct": by_s3["RuleD_Tiered_CandidateAware"]["True_Signal_Retained_Or_Adopted_Pct"],
-        "note": "Runs exact WP10 Holm + tiered Rule D decision logic at n_sims=120; run simulations/wp10_decision_framework.py --mode formal for the full 2,000-sim/cell Table S3.",
+        "s3_modest_rule_d_best_challenger_carried_pct": by_s3["RuleD_Tiered_CandidateAware"]["Best_Challenger_Carried_Pct"],
+        "note": "Runs exact WP10 Bonferroni threshold + tiered Rule D decision logic at n_sims=120; run simulations/wp10_decision_framework.py --mode formal for the full 2,000-sim/cell Table S3.",
     }
 
 
 def main() -> None:
-    out_path = Path(__file__).resolve().parent / "synthetic_demo_smoke_output.json"
+    out_path = Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent / "synthetic_demo_smoke_output.json"
     res = {
         "status": "OK",
         "target_a_demo": demo_target_a(),

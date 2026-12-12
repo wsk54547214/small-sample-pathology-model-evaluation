@@ -24,7 +24,7 @@ def delong_single_ci(y: np.ndarray, p: np.ndarray) -> tuple[float, float]:
     v10 = M.mean(axis=1)
     v01 = M.mean(axis=0)
     se = float(np.sqrt(max(np.var(v10, ddof=1) / m + np.var(v01, ddof=1) / k, 0.0)))
-    return float(v10.mean()), float(2.0 * 1.959964 * se)
+    return float(M.mean()), float(2.0 * 1.959964 * se)
 
 
 def delong_pair_p(y: np.ndarray, pa: np.ndarray, pb: np.ndarray) -> float:
@@ -60,8 +60,8 @@ def evaluate_nested_c_learning_curve_cell(
     - In the formal five-endpoint run, patients were sorted by patient_id and evaluated with
       size-indexed seeds `20261123 + 100 * i` for i = 0..4 across [50, 75, 100, 150, N_max],
       so the full-cohort N_max run used seed `20261523`.
-    - Pairwise Kendall's tau uses stepped pairs j = i + 1, i + 1 + step, ... where
-      step = max(1, n_evals // 40) by default (giving 4,060 of 19,900 pairs at n_evals = 200).
+    - The default uses all unordered pairs (19,900 for 200 repeats).
+      An explicit stride is available for historical sensitivity checks.
     """
     if c_grid is None:
         c_grid = C_GRID_DEFAULT
@@ -125,7 +125,7 @@ def evaluate_nested_c_learning_curve_cell(
         p_top_vs_bot[s_idx] = float(delong_pair_p(y_sub, oof_sub[ordered[0]], oof_sub[ordered[-1]]) < 0.05)
 
     taus = []
-    step_j = max(1, n_evals // 40) if kendall_step is None else max(1, int(kendall_step))
+    step_j = 1 if kendall_step is None else max(1, int(kendall_step))
     for i in range(n_evals):
         for j in range(i + 1, n_evals, step_j):
             tv, _ = kendalltau(ranks[i], ranks[j])
@@ -149,8 +149,8 @@ def evaluate_nested_c_learning_curve_cell(
         "Mean_Pairwise_Kendall_Tau": round(float(np.mean(taus)), 4) if taus else np.nan,
         "Kendall_Tau_Pair_Count": len(taus),
         "Mean_AUROC_Leader_Encoder": e1,
-        "Mean_AUROC_RunnerUp_Encoder": e2,
-        "Mean_Leader_vs_RunnerUp_Paired_Delta": round(float((aucs[e1] - aucs[e2]).mean()), 4),
-        "Mean_Observed_Top1_Minus_Top2_Gap": round(float(gap_top1_top2.mean()), 4),
+        "Mean_AUROC_Rank2_Encoder": e2,
+        "Mean_AUROC_Rank1_Minus_Rank2_Gap": round(float((aucs[e1] - aucs[e2]).mean()), 4),
+        "Mean_Within_Evaluation_Top1_Minus_Top2_Gap": round(float(gap_top1_top2.mean()), 4),
         "Top_vs_Bottom_DeLong_p05_Rate_Pct": round(100.0 * float(p_top_vs_bot.mean()), 1),
     }

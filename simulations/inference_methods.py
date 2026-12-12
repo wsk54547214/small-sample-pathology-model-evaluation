@@ -176,7 +176,7 @@ def evaluate_fixed_pair_fast(
     rho_legacy: float,
     contrast: str = "A_minus_B",
 ) -> dict[str, dict[str, float | str]]:
-    """Exact matrix-kernel evaluation of Paired DeLong, Legacy formula SE, Simple Boot, and Stratified Boot.
+    """Exact matrix-kernel evaluation of Paired DeLong, plug-in approximation SE, Simple Boot, and Stratified Boot.
 
     Uses M_A[i,j] = I(s_A[pos_i] > s_A[neg_j]) + 0.5*I(==), matching exact Mann-Whitney placement values.
     """
@@ -213,7 +213,7 @@ def evaluate_fixed_pair_fast(
         p_dl = float(2.0 * norm.sf(abs(delta / se_dl)))
         dl_lo, dl_hi = float(delta - 1.95996398454 * se_dl), float(delta + 1.95996398454 * se_dl)
 
-    # 2. Legacy latent-correlation SE formula
+    # 2. Latent-correlation plug-in approximation
     lg = hanley_mcneil_paired_legacy(auc_a, auc_b, m, k, rho_legacy, contrast=contrast)
 
     # 3. Stratified Bootstrap (exact weighted Mann-Whitney bilinear form)
@@ -249,7 +249,11 @@ def hanley_mcneil_paired_legacy(
     rho: float,
     contrast: str = "A_minus_B",
 ) -> dict[str, float | str]:
-    """Legacy se_paired = sqrt(2*(1-rho)) * se_single using latent score correlation rho."""
+    """Use the Hanley-McNeil (1982) single-area SE at the mean AUROC.
+
+    The plug-in uses within-class score correlation directly in place of
+    area-estimate correlation. The paired method of Hanley and McNeil
+    (1983) uses a separate conversion. Historical API names are retained."""
     sign, label = _sign_and_label(contrast)
     auc_m = float(np.clip(0.5 * (auc_a + auc_b), 1e-4, 1.0 - 1e-4))
     q1 = auc_m / (2.0 - auc_m)
