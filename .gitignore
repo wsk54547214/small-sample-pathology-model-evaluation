@@ -7,3 +7,14 @@ Thumbs.db
 *.tmp
 .ipynb_checkpoints/
 outputs/
+plots/
+replay/
+paired/inputs/
+paired/cells/
+paired/chunks/
+paired/Table_S*.csv
+*.npz
+*.npy
+*.ndpi
+.env
+.venv/
